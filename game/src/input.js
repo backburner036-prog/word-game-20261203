@@ -63,7 +63,10 @@ export function attachInput(canvas, state, audio, layoutRef) {
       }
     }
     if (state.screen === 'play') {
-      if (/^[a-zA-Z]$/.test(key)) {
+      // H didahulukan: 'h' adalah shortcut petunjuk, bukan tebakan huruf.
+      if (key === 'h' || key === 'H') {
+        if (buyHint(state)) audio.hint();
+      } else if (/^[a-zA-Z]$/.test(key)) {
         typeLetter(key.toUpperCase());
       } else if (key === 'Backspace') {
         if (unpickLast(state)) audio.unpick();
@@ -72,8 +75,6 @@ export function attachInput(canvas, state, audio, layoutRef) {
         if (result === 'correct') audio.correct();
         else if (result === 'wrong') audio.wrong();
         else if (result === 'short') audio.tick();
-      } else if (key === 'h' || key === 'H') {
-        if (buyHint(state)) audio.hint();
       }
     } else if (state.screen === 'over' && (key === 'r' || key === 'R')) {
       audio.click();
