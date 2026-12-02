@@ -1,4 +1,4 @@
-// Kata Nusantara — keyboard + klik: huruf, Enter, Backspace, H, R, Spasi.
+// Kata Nusantara — keyboard + klik: huruf, Enter, Backspace, Shift+H, R, Spasi.
 import { buyHint, pickLetter, startGame, submitAnswer, unpickLast } from './state.js';
 
 export function attachInput(canvas, state, audio, layoutRef) {
@@ -63,8 +63,8 @@ export function attachInput(canvas, state, audio, layoutRef) {
       }
     }
     if (state.screen === 'play') {
-      // H didahulukan: 'h' adalah shortcut petunjuk, bukan tebakan huruf.
-      if (key === 'h' || key === 'H') {
+      // Shift+H = petunjuk; H/h tanpa Shift tetap tebakan huruf normal.
+      if ((key === 'h' || key === 'H') && event.shiftKey) {
         if (buyHint(state)) audio.hint();
       } else if (/^[a-zA-Z]$/.test(key)) {
         typeLetter(key.toUpperCase());

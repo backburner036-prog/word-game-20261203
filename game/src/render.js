@@ -271,7 +271,7 @@ function drawPlay(ctx, state, layout) {
   ctx.fillStyle = canHint ? PALETTE.ink : PALETTE.muted;
   ctx.font = 'bold 18px sans-serif';
   ctx.textBaseline = 'middle';
-  ctx.fillText(state.extraHint ? 'Petunjuk sudah dipakai' : 'Petunjuk ekstra — 15 poin  (H)', hb.x + hb.w / 2, hb.y + hb.h / 2 + 1);
+  ctx.fillText(state.extraHint ? 'Petunjuk sudah dipakai' : 'Petunjuk ekstra — 15 poin  (Shift+H)', hb.x + hb.w / 2, hb.y + hb.h / 2 + 1);
 
   drawMap(ctx, state);
 }
